@@ -1,0 +1,46 @@
+{
+  "name": "fintech-auth-service",
+  "version": "1.0.0",
+  "description": "OAuth 2.0 / OpenID Connect authorization server with passkeys, JWT access tokens and a protected wallet API (Node.js + TypeScript).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "keys:generate": "tsx scripts/generate-jwks.ts"
+  },
+  "keywords": [
+    "oauth2",
+    "openid-connect",
+    "oidc",
+    "jwt",
+    "passkeys",
+    "webauthn",
+    "pkce",
+    "fintech",
+    "typescript"
+  ],
+  "dependencies": {
+    "@simplewebauthn/browser": "^14.2.0",
+    "@simplewebauthn/server": "^14.2.0",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "jose": "^6.3.1",
+    "oidc-provider": "^9.16.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/oidc-provider": "^9.16.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
