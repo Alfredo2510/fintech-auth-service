@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wallet demo · OAuth 2.0 + PKCE</title>
+    <link rel="stylesheet" href="./demo.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Wallet demo client</h1>
+      <p class="muted">A public browser client using Authorization Code + PKCE against the auth server.</p>
+
+      <section id="signed-out">
+        <button id="login">Sign in</button>
+      </section>
+
+      <section id="signed-in" hidden>
+        <div class="row">
+          <button data-call="me">GET /wallets/me</button>
+          <button data-call="small">Pay 500.00 MXN</button>
+          <button data-call="large">Pay 15,000.00 MXN (needs passkey)</button>
+          <button data-call="admin">GET /admin/stats</button>
+          <button id="refresh" class="secondary">Refresh token</button>
+          <button id="logout" class="secondary">Sign out</button>
+        </div>
+        <button id="step-up" hidden>🔑 Re-authenticate with a passkey</button>
+        <h2>Access token claims</h2>
+        <pre id="claims"></pre>
+      </section>
+
+      <h2>Last response</h2>
+      <pre id="output">—</pre>
+    </main>
+  </body>
+</html>
